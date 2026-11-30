@@ -4,7 +4,7 @@ Run `npm run check` to check app syntax, run the Node.js tests, validate all reg
 
 ## Measured baseline
 
-Measured on November 16, 2026 with Node.js 26.10.0: **50 tests pass**, with **87.54% line coverage**, **95.12% branch coverage**, and **95.04% function coverage** for the source modules loaded by the tests. Week 14 adds a loaded vocabulary module; these percentages do not establish browser interaction coverage.
+Measured on November 30, 2026 with Node.js 26.13.1: **51 tests pass**, with **88.05% line coverage**, **95.17% branch coverage**, and **95.16% function coverage** for the source modules loaded by the tests. Week 15 adds a loaded vocabulary module; these percentages do not establish browser interaction coverage.
 
 Reproduce the native Node.js coverage report with:
 
@@ -30,6 +30,7 @@ This command filters coverage to src/**/*.js and excludes test fixtures and tool
 | lists/week-12.js | 100.00% |
 | lists/week-13.js | 100.00% |
 | lists/week-14.js | 100.00% |
+| lists/week-15.js | 100.00% |
 | question-navigation.js | 38.81% |
 | session.js | 100.00% |
 | storage.js | 100.00% |
@@ -39,7 +40,7 @@ This command filters coverage to src/**/*.js and excludes test fixtures and tool
 - Activity timing across minute boundaries, idle and focus pauses, overlapping tabs, weighted rates, calendar rollups, malformed data, and blocked storage.
 
 - Grading, adaptive mode progression, mastery and review streaks, queue size, bonus-word selection, and gap choices.
-- Vocabulary schemas, all eight production lists, exact Weeks 8–14 word order and bonus status, Weeks 13–14 meaning alternatives, an independent sample catalog, distinct answer choices, and invalid catalog rejection.
+- Vocabulary schemas, all nine production lists, exact Weeks 8–15 word order and bonus status, the Week 15 default, Weeks 13–14 meaning alternatives, an independent sample catalog, distinct answer choices, and invalid catalog rejection.
 - Storage validation, malformed or blocked storage, list isolation, resets, legacy Week 7 progress, and preference defaults/migration.
 - Session history, saved question choices and drafts, single grading, single session counting, and canceled/stale auto-advance timers.
 - Gap markup without answer-length hints, swipe-direction classification, and reduced-motion animation guards.

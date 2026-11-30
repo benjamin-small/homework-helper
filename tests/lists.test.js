@@ -213,13 +213,11 @@ test('Week 13 meaning choices keep overlapping meanings apart', () => {
   }
 });
 
-test('Week 14 preserves the supplied words, hydroelectric bonus, and newest default', () => {
+test('Week 14 preserves the supplied words and hydroelectric bonus', () => {
   const list = LISTS.find(list => list.id === 'new-deal-week-14');
   assert.equal(list.title, 'Week 14 · The New Deal');
   assert.deepEqual(list.words.filter(entry => !entry.bonus).map(entry => entry.word), 'reform federal government program president election administration security insurance legislation agency employment project construction electricity irrigation pension retirement benefits optimism confidence broadcast campaign investment bankrupt'.split(' '));
   assert.deepEqual(list.words.filter(entry => entry.bonus).map(entry => entry.word), ['hydroelectric']);
-  assert.equal(DEFAULT_LIST_ID, list.id);
-  assert.equal(LISTS[0], list);
   const withoutBonus = makeQueue(list.words, emptyProgress(), { count: 40, includeBonus: false });
   assert.equal(withoutBonus.length, 25);
   assert.ok(!withoutBonus.includes('hydroelectric'));
@@ -232,4 +230,17 @@ test('Week 14 meaning choices keep related terms from competing', () => {
     const options = choices(words, words.find(entry => entry.word === word), 'meaning');
     assert.deepEqual(options.sort(), [word, 'irrigation', 'broadcast'].sort());
   }
+});
+
+test('Week 15 preserves the supplied words, frankincense bonus, and newest default', () => {
+  const list = LISTS.find(list => list.id === 'best-christmas-pageant-ever-week-15');
+  assert.equal(list.title, 'Week 15 · The Best Christmas Pageant Ever');
+  assert.deepEqual(list.words.filter(entry => !entry.bonus).map(entry => entry.word), 'pageant christmas nativity manger shepherd angel innkeeper rehearsal costume audience director narrator congregation bethlehem reputation mischief outrageous astonished furious behavior miracle compassion welcome glory surprise'.split(' '));
+  assert.deepEqual(list.words.filter(entry => entry.bonus).map(entry => entry.word), ['frankincense']);
+  assert.equal(DEFAULT_LIST_ID, list.id);
+  assert.equal(LISTS[0], list);
+  const withoutBonus = makeQueue(list.words, emptyProgress(), { count: 40, includeBonus: false });
+  assert.equal(withoutBonus.length, 25);
+  assert.ok(!withoutBonus.includes('frankincense'));
+  assert.equal(makeQueue(list.words, emptyProgress(), { count: 40 }).length, 26);
 });
